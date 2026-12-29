@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: civitas-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: civitas
+      POSTGRES_PASSWORD: civitas
+      POSTGRES_DB: civitas
+    ports:
+      - "5432:5432"
+    volumes:
+      - civitas-postgres-data:/var/lib/postgresql/data
+
+volumes:
+  civitas-postgres-data:

@@ -1,0 +1,46 @@
+{
+  "expo": {
+    "name": "CIVITAS",
+    "slug": "civitas",
+    "version": "1.2.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.civitas.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#12294a",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.civitas.app",
+      "googleServicesFile": "./google-services.json"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "scheme": "civitas",
+    "plugins": [
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/icono-aviso.png",
+          "color": "#1f5a92",
+          "defaultChannel": "default"
+        }
+      ],
+      "expo-dev-client"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "ed4151a6-cf8f-4dde-892d-6c60aa7e285b"
+      }
+    },
+    "owner": "mbfeas"
+  }
+}

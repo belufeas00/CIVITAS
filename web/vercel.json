@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "installCommand": "cd .. && npm ci --workspace web --workspace packages/shared --include-workspace-root",
+  "buildCommand": "cd .. && npm run build --workspace packages/shared && npm run build --workspace web",
+  "outputDirectory": "dist",
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}

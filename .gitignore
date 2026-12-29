@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.expo/
+.expo-shared/
+android/
+ios/
+firebase-service-account.json
+*firebase-adminsdk*.json
+!.env.produccion.example

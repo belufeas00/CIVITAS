@@ -1,0 +1,103 @@
+import { TrayectoriaEntradaSeed } from "./tipos";
+
+const DNI = 5274802;
+const NOMBRE = "GONZÁLEZ FRAGA, JAVIER ANTONIO";
+
+export const TRAYECTORIA_GONZALEZFRAGA: TrayectoriaEntradaSeed[] = [
+  {
+    dni: DNI,
+    nombreCompleto: NOMBRE,
+    orden: 1,
+    periodoTexto: "jul 1989 – nov 1989",
+    fechaInicio: "1989-07-01",
+    fechaFin: "1989-11-24",
+    cargo: "Presidente del Banco Central de la República Argentina (primera etapa)",
+    partido: null,
+    comoLlego: "Designado al inicio de la presidencia de Carlos Menem.",
+    nivelFuente: "B",
+    fuenteDescripcion: 'Infobae, "Quién es Javier González Fraga"',
+    fuenteUrl:
+      "https://www.infobae.com/economia/2017/01/18/quien-es-javier-gonzalez-fraga-el-nuevo-presidente-del-banco-nacion/",
+    nota: null,
+  },
+  {
+    dni: DNI,
+    nombreCompleto: NOMBRE,
+    orden: 2,
+    periodoTexto: "jun 1990 – ene 1991",
+    fechaInicio: "1990-06-01",
+    fechaFin: "1991-01-31",
+    cargo: "Presidente del Banco Central de la República Argentina (segunda etapa)",
+    partido: null,
+    comoLlego: "Designado nuevamente; durante su gestión la inflación cae de ~200% a ~6,5% anual.",
+    nivelFuente: "B",
+    fuenteDescripcion: "Infobae",
+    fuenteUrl:
+      "https://www.infobae.com/economia/2017/01/18/quien-es-javier-gonzalez-fraga-el-nuevo-presidente-del-banco-nacion/",
+    nota: null,
+  },
+  {
+    dni: DNI,
+    nombreCompleto: NOMBRE,
+    orden: 3,
+    periodoTexto: "1992–1999",
+    fechaInicio: null,
+    fechaFin: null,
+    cargo: "Director General del Instituto Argentino de Mercado de Capitales",
+    partido: null,
+    comoLlego: "Designado.",
+    nivelFuente: "B",
+    fuenteDescripcion: "Infobae",
+    fuenteUrl:
+      "https://www.infobae.com/economia/2017/01/18/quien-es-javier-gonzalez-fraga-el-nuevo-presidente-del-banco-nacion/",
+    nota: null,
+  },
+  {
+    dni: DNI,
+    nombreCompleto: NOMBRE,
+    orden: 4,
+    periodoTexto: "1994–1999",
+    fechaInicio: null,
+    fechaFin: null,
+    cargo: "Vicepresidente de la Bolsa de Comercio de Buenos Aires",
+    partido: null,
+    comoLlego: "Designado.",
+    nivelFuente: "B",
+    fuenteDescripcion: "Infobae",
+    fuenteUrl:
+      "https://www.infobae.com/economia/2017/01/18/quien-es-javier-gonzalez-fraga-el-nuevo-presidente-del-banco-nacion/",
+    nota: null,
+  },
+  {
+    dni: DNI,
+    nombreCompleto: NOMBRE,
+    orden: 5,
+    periodoTexto: "2011",
+    fechaInicio: null,
+    fechaFin: null,
+    cargo: "Candidato a Vicepresidente, elección general",
+    partido: "Unión para el Desarrollo Social (fórmula con Ricardo Alfonsín)",
+    comoLlego: "3° puesto, sin acceso a un balotaje que no llegó a activarse ese año.",
+    nivelFuente: "A",
+    fuenteDescripcion:
+      "Cámara Nacional Electoral (electoral.gob.ar), Candidaturas 2011 — ya cargada en nuestra base (Candidatura)",
+    fuenteUrl: "https://www.electoral.gob.ar/nuevo/paginas/datos/Candidaturas.zip",
+    nota: null,
+  },
+  {
+    dni: DNI,
+    nombreCompleto: NOMBRE,
+    orden: 6,
+    periodoTexto: "ene 2017",
+    fechaInicio: "2017-01-18",
+    fechaFin: null,
+    cargo: "Presidente del Banco de la Nación Argentina",
+    partido: null,
+    comoLlego: "Designado por el presidente Mauricio Macri, en reemplazo de Carlos Melconian.",
+    nivelFuente: "B",
+    fuenteDescripcion: "Infobae",
+    fuenteUrl:
+      "https://www.infobae.com/economia/2017/01/18/quien-es-javier-gonzalez-fraga-el-nuevo-presidente-del-banco-nacion/",
+    nota: null,
+  },
+];

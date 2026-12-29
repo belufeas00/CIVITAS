@@ -1,0 +1,748 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum RolNombre {
+  VOTANTE
+  ADMIN
+}
+
+enum TipoEleccion {
+  PRESIDENCIAL
+  LEGISLATIVA
+  MUNICIPAL
+  PROVINCIAL
+  OTRA
+}
+
+enum VotoValor {
+  AFIRMATIVO
+  NEGATIVO
+  ABSTENCION
+  AUSENTE
+}
+
+model Usuario {
+  id             String    @id @default(uuid())
+  firebaseUid    String    @unique
+  email          String    @unique
+  nombre         String
+  apellido       String?
+  pais           String
+  anioNacimiento Int
+  zonaGeografica String?
+  rol            RolNombre @default(VOTANTE)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  temasPrioritarios   UsuarioTemaPrioritario[]
+  testsAfinidad       TestAfinidad[]
+  favoritosCandidato  FavoritoCandidato[]
+  favoritosPropuesta  FavoritoPropuesta[]
+  cambiosResueltos    CambioPendiente[]
+  favoritosLegislador FavoritoLegislador[]
+  notificaciones      Notificacion[]
+  dispositivosPush    DispositivoPush[]
+  reclamos            Reclamo[]
+
+  notifVotaciones Boolean @default(true)
+  notifPropuestas Boolean @default(true)
+  notifCalendario Boolean @default(true)
+}
+
+model Tema {
+  id          String  @id @default(uuid())
+  nombre      String  @unique
+  descripcion String?
+
+  preguntas          PreguntaAfinidad[]
+  propuestaTemas     PropuestaTema[]
+  usuariosPrioridad  UsuarioTemaPrioritario[]
+  afinidadesPartidos AfinidadUsuarioPartido[]
+}
+
+model UsuarioTemaPrioritario {
+  usuarioId String
+  temaId    String
+  usuario   Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  tema      Tema    @relation(fields: [temaId], references: [id], onDelete: Cascade)
+
+  @@id([usuarioId, temaId])
+}
+
+model FavoritoCandidato {
+  usuarioId   String
+  candidatoId String
+  createdAt   DateTime @default(now())
+
+  usuario   Usuario   @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  candidato Candidato @relation(fields: [candidatoId], references: [id], onDelete: Cascade)
+
+  @@id([usuarioId, candidatoId])
+}
+
+model FavoritoPropuesta {
+  usuarioId   String
+  propuestaId String
+  createdAt   DateTime @default(now())
+
+  usuario   Usuario   @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  propuesta Propuesta @relation(fields: [propuestaId], references: [id], onDelete: Cascade)
+
+  @@id([usuarioId, propuestaId])
+}
+
+model Cargo {
+  id     String @id @default(uuid())
+  nombre String @unique
+  activo Boolean @default(true)
+
+  candidatoElecciones CandidatoEleccion[]
+}
+
+model PartidoPolitico {
+  id          String   @id @default(uuid())
+  nombre      String
+  siglas      String?
+  colorHex    String?
+  logoUrl     String?
+  descripcion String?
+  bloques     String[] @default([])
+
+  candidatos         Candidato[]
+  propuestas         Propuesta[]
+  posicionesAfinidad PartidoPosicionAfinidad[]
+  afinidadesUsuarios AfinidadUsuarioPartido[]
+}
+
+model Eleccion {
+  id     String       @id @default(uuid())
+  nombre String
+  pais   String
+  anio   Int
+  tipo   TipoEleccion
+  fecha  DateTime
+  activa Boolean      @default(true)
+
+  candidatos        CandidatoEleccion[]
+  testsAfinidad     TestAfinidad[]
+  preguntasAfinidad PreguntaAfinidad[]
+  actividades       ActividadPolitica[]
+}
+
+model Candidato {
+  id                        String          @id @default(uuid())
+  nombre                    String
+  apellido                  String
+  biografia                 String?
+  fotoUrl                   String?
+  companeroFormula          String?
+  companeroFormulaBiografia String?
+  partidoId                 String
+  partido                   PartidoPolitico @relation(fields: [partidoId], references: [id])
+
+  elecciones   CandidatoEleccion[]
+  legislador   Legislador?
+  candidaturas Candidatura[]
+  favoritos    FavoritoCandidato[]
+  actividades  ParticipanteActividad[]
+}
+
+model CandidatoEleccion {
+  candidatoId String
+  eleccionId  String
+  cargoId     String
+  ganador     Boolean @default(false)
+
+  candidato Candidato @relation(fields: [candidatoId], references: [id], onDelete: Cascade)
+  eleccion  Eleccion  @relation(fields: [eleccionId], references: [id], onDelete: Cascade)
+  cargo     Cargo     @relation(fields: [cargoId], references: [id])
+
+  @@id([candidatoId, eleccionId])
+}
+
+model Propuesta {
+  id                  String          @id @default(uuid())
+  titulo              String
+  descripcionResumida String
+  archivada           Boolean         @default(false)
+  partidoId           String
+  partido             PartidoPolitico @relation(fields: [partidoId], references: [id], onDelete: Cascade)
+
+  versiones PropuestaVersion[]
+  temas     PropuestaTema[]
+  favoritos FavoritoPropuesta[]
+}
+
+model PropuestaVersion {
+  id          String    @id @default(uuid())
+  version     Int
+  descripcion String
+  fuente      String?
+  fecha       DateTime  @default(now())
+  propuestaId String
+  propuesta   Propuesta @relation(fields: [propuestaId], references: [id], onDelete: Cascade)
+
+  @@unique([propuestaId, version])
+}
+
+model PropuestaTema {
+  propuestaId String
+  temaId      String
+  propuesta   Propuesta @relation(fields: [propuestaId], references: [id], onDelete: Cascade)
+  tema        Tema      @relation(fields: [temaId], references: [id], onDelete: Cascade)
+
+  @@id([propuestaId, temaId])
+}
+
+model PreguntaAfinidad {
+  id         String   @id @default(uuid())
+  texto      String
+  temaId     String
+  eleccionId String
+  tema       Tema     @relation(fields: [temaId], references: [id])
+  eleccion   Eleccion @relation(fields: [eleccionId], references: [id], onDelete: Cascade)
+
+  opciones           OpcionRespuesta[]
+  respuestas         RespuestaTest[]
+  posicionesPartidos PartidoPosicionAfinidad[]
+}
+
+model OpcionRespuesta {
+  id         String           @id @default(uuid())
+  texto      String
+  valor      Int
+  preguntaId String
+  pregunta   PreguntaAfinidad @relation(fields: [preguntaId], references: [id], onDelete: Cascade)
+
+  respuestas RespuestaTest[]
+}
+
+model TestAfinidad {
+  id           String    @id @default(uuid())
+  usuarioId    String
+  eleccionId   String
+  finalizadoEn DateTime?
+  createdAt    DateTime  @default(now())
+
+  usuario    Usuario                  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  eleccion   Eleccion                 @relation(fields: [eleccionId], references: [id], onDelete: Cascade)
+  respuestas RespuestaTest[]
+  resultados AfinidadUsuarioPartido[]
+}
+
+model RespuestaTest {
+  id         String @id @default(uuid())
+  testId     String
+  preguntaId String
+  opcionId   String
+
+  test     TestAfinidad     @relation(fields: [testId], references: [id], onDelete: Cascade)
+  pregunta PreguntaAfinidad @relation(fields: [preguntaId], references: [id], onDelete: Cascade)
+  opcion   OpcionRespuesta  @relation(fields: [opcionId], references: [id], onDelete: Cascade)
+
+  @@unique([testId, preguntaId])
+}
+
+model PartidoPosicionAfinidad {
+  id         String @id @default(uuid())
+  partidoId  String
+  preguntaId String
+  valor      Int
+
+  partido  PartidoPolitico  @relation(fields: [partidoId], references: [id], onDelete: Cascade)
+  pregunta PreguntaAfinidad @relation(fields: [preguntaId], references: [id], onDelete: Cascade)
+
+  @@unique([partidoId, preguntaId])
+}
+
+model AfinidadUsuarioPartido {
+  id         String @id @default(uuid())
+  testId     String
+  partidoId  String
+  temaId     String
+  porcentaje Float
+
+  test    TestAfinidad    @relation(fields: [testId], references: [id], onDelete: Cascade)
+  partido PartidoPolitico @relation(fields: [partidoId], references: [id], onDelete: Cascade)
+  tema    Tema            @relation(fields: [temaId], references: [id], onDelete: Cascade)
+
+  @@unique([testId, partidoId, temaId])
+}
+
+enum Camara {
+  DIPUTADOS
+  SENADO
+}
+
+model Legislador {
+  id                String     @id @default(uuid())
+  camara            Camara     @default(DIPUTADOS)
+  nombreCompleto    String
+  nombreNormalizado String     @unique
+  personaIdOrigen   String?
+  bloqueActual      String?
+  bloqueActualDesde DateTime?
+  partidoOAlianza   String?
+  mandatoHasta      DateTime?
+  distrito          String?
+  dni               Int?       @unique
+  candidatoId       String?    @unique
+  candidato         Candidato? @relation(fields: [candidatoId], references: [id])
+
+  votos                    VotoLegislador[]
+  candidaturas             Candidatura[]
+  favoritos                FavoritoLegislador[]
+  cargosPublicos           CargoPublico[]
+  participacionesActividad ParticipanteActividad[]
+  trayectoria              TrayectoriaPolitica[]
+}
+
+model Candidatura {
+  id              String      @id @default(uuid())
+  anio            Int
+  cargo           String
+  camara          Camara?
+  distrito        String
+  agrupacion      String
+  subcategoria    String
+  posicion        Int?
+  nombreCompleto  String
+  dni             Int?
+  genero          String?
+  fechaNacimiento DateTime?
+  legisladorId    String?
+  legislador      Legislador? @relation(fields: [legisladorId], references: [id])
+  candidatoId     String?
+  candidato       Candidato?  @relation(fields: [candidatoId], references: [id])
+
+  @@unique([anio, cargo, distrito, agrupacion, subcategoria, posicion])
+}
+
+enum NivelFuente {
+  A
+  B
+  C
+}
+
+model TrayectoriaPolitica {
+  id                String      @id @default(uuid())
+  dni               Int?
+  nombreCompleto    String
+  orden             Int
+  periodoTexto      String
+  fechaInicio       DateTime?
+  fechaFin          DateTime?
+  cargo             String
+  partido           String?
+  comoLlego         String
+  nivelFuente       NivelFuente
+  fuenteDescripcion String
+  fuenteUrl         String?
+  nota              String?
+  legisladorId      String?
+  legislador        Legislador? @relation(fields: [legisladorId], references: [id])
+
+  @@unique([dni, orden])
+  @@index([nombreCompleto])
+}
+
+model Votacion {
+  id               String   @id @default(uuid())
+  camara           Camara   @default(DIPUTADOS)
+  actaIdOrigen     String
+  nroPeriodo       Int?
+  fecha            DateTime
+  hora             String?
+  titulo           String
+  resultado        String
+  tipoMayoria      String?
+  votosAfirmativos Int
+  votosNegativos   Int
+  abstenciones     Int
+  ausentes         Int
+
+  votos           VotoLegislador[]
+  leyesVinculadas Ley[]
+
+  @@unique([camara, actaIdOrigen])
+}
+
+model VotoLegislador {
+  id            String    @id @default(uuid())
+  votacionId    String
+  legisladorId  String
+  voto          VotoValor
+  bloqueAlVotar String?
+
+  votacion   Votacion   @relation(fields: [votacionId], references: [id], onDelete: Cascade)
+  legislador Legislador @relation(fields: [legisladorId], references: [id], onDelete: Cascade)
+
+  @@unique([votacionId, legisladorId])
+}
+
+model FuenteEstado {
+  id                   String    @id @default(uuid())
+  fuente               String    @unique
+  ultimaEjecucionEn    DateTime  @default(now())
+  fechaDatoMasReciente DateTime?
+  fechaPublicadaFuente DateTime?
+  confiable            Boolean   @default(true)
+  detalle              String?
+}
+
+model Ley {
+  id                  String    @id @default(uuid())
+  idNormaOrigen       Int       @unique
+  tipoNorma           String
+  numeroNorma         String
+  claseNorma          String?
+  organismoOrigen     String?
+  fechaSancion        DateTime?
+  numeroBoletin       Int?
+  fechaBoletin        DateTime?
+  paginaBoletin       Int?
+  tituloResumido      String?
+  tituloSumario       String?
+  textoResumido       String?
+  observaciones       String?
+  textoOriginalUrl    String?
+  textoActualizadoUrl String?
+  modificadaPorCount  Int       @default(0)
+  modificaACount      Int       @default(0)
+
+  votacionSenadoId             String?
+  votacionSenadoConfirmada     Boolean   @default(false)
+  votacionSenado               Votacion? @relation(fields: [votacionSenadoId], references: [id])
+  expedienteSenado             String?
+  fechaSancionSenado           DateTime?
+  extractoSenado               String?
+  vinculacionSenadoIntentadaEn DateTime?
+
+  proyectoLegislativo ProyectoLegislativo?
+
+  modificaciones      LeyModificacion[] @relation("RelacionesDeLaLey")
+  apareceEnRelaciones LeyModificacion[] @relation("OtraNormaEnRelacion")
+
+  @@index([tipoNorma])
+  @@index([fechaSancion])
+  @@index([numeroNorma])
+}
+
+enum TipoRelacionLey {
+  MODIFICADA_POR
+  MODIFICA_A
+}
+
+model LeyModificacion {
+  id                  String          @id @default(uuid())
+  leyId               String
+  ley                 Ley             @relation("RelacionesDeLaLey", fields: [leyId], references: [id], onDelete: Cascade)
+  tipo                TipoRelacionLey
+  otraNormaIdOrigen   Int
+  otraLeyId           String?
+  otraLey             Ley?            @relation("OtraNormaEnRelacion", fields: [otraLeyId], references: [id])
+  otroTipoNorma       String
+  otroNumeroNorma     String
+  otraClaseNorma      String?
+  otroOrganismoOrigen String?
+  otraFechaBoletin    DateTime?
+  otroTituloResumido  String?
+  otroTituloSumario   String?
+
+  @@unique([leyId, tipo, otraNormaIdOrigen])
+  @@index([otraLeyId])
+}
+
+enum EstadoTramiteProyecto {
+  MEDIA_SANCION_PENDIENTE_REVISORA
+  VUELTA_A_ORIGEN_CON_MODIFICACIONES
+  RECHAZADO_ESTE_ANIO
+  SANCIONADO
+}
+
+model ProyectoLegislativo {
+  id            String                @id @default(uuid())
+  expediente    String                @unique
+  camaraOrigen  Camara
+  tipo          String?
+  extracto      String?
+  estado        EstadoTramiteProyecto
+  leyId         String?               @unique
+  ley           Ley?                  @relation(fields: [leyId], references: [id])
+  actualizadoEn DateTime              @updatedAt
+
+  eventos TramiteEvento[]
+}
+
+model TramiteEvento {
+  id         String   @id @default(uuid())
+  proyectoId String
+  camara     Camara
+  fecha      DateTime
+  resultado  String
+  comentario String?
+  nota       String?
+
+  proyecto ProyectoLegislativo @relation(fields: [proyectoId], references: [id], onDelete: Cascade)
+
+  @@unique([proyectoId, camara, fecha])
+}
+
+
+enum EstadoCambio {
+  PENDIENTE
+  APROBADO
+  RECHAZADO
+  ERROR
+}
+
+model CambioPendiente {
+  id            String       @id @default(uuid())
+  tipo          String
+  clave         String
+  fuente        String
+  resumen       String
+  datos         Json
+  antes         Json?
+  hashDatos     String
+  estado        EstadoCambio @default(PENDIENTE)
+  error         String?
+  creadoEn      DateTime     @default(now())
+  actualizadoEn DateTime     @updatedAt
+  resueltoEn    DateTime?
+  resueltoPorId String?
+  resueltoPor   Usuario?     @relation(fields: [resueltoPorId], references: [id], onDelete: SetNull)
+
+  @@unique([tipo, clave])
+  @@index([estado, fuente])
+}
+
+model AlertaImportador {
+  id       String   @id @default(uuid())
+  fuente   String
+  mensaje  String
+  detalle  String?
+  creadoEn DateTime @default(now())
+  vista    Boolean  @default(false)
+
+  @@index([vista, creadoEn])
+}
+
+
+model FavoritoLegislador {
+  usuarioId    String
+  legisladorId String
+  createdAt    DateTime   @default(now())
+  usuario      Usuario    @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  legislador   Legislador @relation(fields: [legisladorId], references: [id], onDelete: Cascade)
+
+  @@id([usuarioId, legisladorId])
+}
+
+enum TipoNotificacion {
+  VOTACION_LEGISLADOR_FAVORITO
+  PROPUESTA_FAVORITA_ACTUALIZADA
+  CALENDARIO_ELECTORAL
+  RECLAMO_NUEVO
+  RECLAMO_RESPONDIDO
+}
+
+enum TipoReclamo {
+  QUEJA
+  CORRECCION
+  SUGERENCIA
+}
+
+model Reclamo {
+  id           String      @id @default(uuid())
+  usuarioId    String
+  usuario      Usuario     @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  tipo         TipoReclamo
+  asunto       String
+  mensaje      String
+  creadoEn     DateTime    @default(now())
+  respuesta    String?
+  respondidoEn DateTime?
+
+  @@index([usuarioId, creadoEn])
+  @@index([respondidoEn, creadoEn])
+}
+
+model Notificacion {
+  id        String           @id @default(uuid())
+  usuarioId String
+  usuario   Usuario          @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  tipo      TipoNotificacion
+  titulo    String
+  cuerpo    String
+  enlace    Json?
+  clave     String
+  leida     Boolean          @default(false)
+  creadaEn  DateTime         @default(now())
+
+  @@unique([usuarioId, clave])
+  @@index([usuarioId, leida, creadaEn])
+}
+
+model DispositivoPush {
+  id            String   @id @default(uuid())
+  usuarioId     String
+  usuario       Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  token         String   @unique
+  plataforma    String?
+  creadoEn      DateTime @default(now())
+  actualizadoEn DateTime @updatedAt
+}
+
+
+enum PoderEstado {
+  EJECUTIVO
+  LEGISLATIVO
+  JUDICIAL
+  EXTRAPODER
+}
+
+enum TipoOrganismo {
+  PRESIDENCIA
+  JEFATURA_DE_GABINETE
+  MINISTERIO
+  SECRETARIA
+  SUBSECRETARIA
+  ORGANISMO_DESCENTRALIZADO
+  EMPRESA_ESTATAL
+  CAMARA_LEGISLATIVA
+  COMISION
+  TRIBUNAL
+  OTRO
+}
+
+model Organismo {
+  id                String        @id @default(uuid())
+  clave             String        @unique
+  nombre            String
+  sigla             String?
+  tipo              TipoOrganismo
+  poder             PoderEstado
+  padreId           String?
+  padre             Organismo?    @relation("JerarquiaOrganismo", fields: [padreId], references: [id], onDelete: SetNull)
+  hijos             Organismo[]   @relation("JerarquiaOrganismo")
+  vigenteDesde      DateTime?
+  vigenteHasta      DateTime?
+  normaCreacion     String?
+  sitioWeb          String?
+  orden             Int           @default(0)
+  nivelFuente       NivelFuente
+  fuenteDescripcion String
+  fuenteUrl         String?
+
+  cargos      CargoPublico[]
+  actividades ActividadPolitica[]
+
+  @@index([padreId])
+}
+
+model CargoPublico {
+  id                String      @id @default(uuid())
+  clave             String      @unique
+  organismoId       String
+  organismo         Organismo   @relation(fields: [organismoId], references: [id], onDelete: Cascade)
+  cargo             String
+  personaNombre     String
+  dni               Int?
+  legisladorId      String?
+  legislador        Legislador? @relation(fields: [legisladorId], references: [id], onDelete: SetNull)
+  desde             DateTime?
+  hasta             DateTime?
+  normaDesignacion  String?
+  nivelFuente       NivelFuente
+  fuenteDescripcion String
+  fuenteUrl         String?
+
+  @@index([organismoId])
+  @@index([legisladorId])
+}
+
+enum TipoActividadPolitica {
+  SESION_LEGISLATIVA
+  REUNION_COMISION
+  ACTO_DE_GOBIERNO
+  AGENDA_OFICIAL
+  CAMPANIA
+  DECLARACION_PUBLICA
+  AUDIENCIA_GESTION_INTERESES
+  OTRO
+  DEBATE
+}
+
+model ActividadPolitica {
+  id                String                @id @default(uuid())
+  clave             String                @unique
+  fecha             DateTime
+  conHora           Boolean               @default(false)
+  tipo              TipoActividadPolitica
+  titulo            String
+  descripcion       String?
+  lugar             String?
+  organismoId       String?
+  organismo         Organismo?            @relation(fields: [organismoId], references: [id], onDelete: SetNull)
+  eleccionId        String?
+  eleccion          Eleccion?             @relation(fields: [eleccionId], references: [id], onDelete: SetNull)
+  nivelFuente       NivelFuente
+  fuenteDescripcion String
+  fuenteUrl         String?
+
+  participantes ParticipanteActividad[]
+
+  @@index([fecha])
+  @@index([tipo, fecha])
+  @@index([eleccionId])
+}
+
+model ParticipanteActividad {
+  id            String            @id @default(uuid())
+  actividadId   String
+  actividad     ActividadPolitica @relation(fields: [actividadId], references: [id], onDelete: Cascade)
+  personaNombre String
+  dni           Int?
+  legisladorId  String?
+  legislador    Legislador?       @relation(fields: [legisladorId], references: [id], onDelete: SetNull)
+  candidatoId   String?
+  candidato     Candidato?        @relation(fields: [candidatoId], references: [id], onDelete: SetNull)
+  rol           String?
+
+  @@unique([actividadId, personaNombre])
+  @@index([legisladorId])
+  @@index([candidatoId])
+}
+
+model VisitaDiaria {
+  dia        DateTime @db.Date
+  plataforma String
+  seccion    String
+  rangoEdad  String   @default("")
+  cantidad   Int      @default(0)
+
+  @@id([dia, plataforma, seccion, rangoEdad])
+}
+
+model Noticia {
+  id        String    @id @default(uuid())
+  titulo    String
+  resumen   String
+  texto     String
+  imagenUrl String?
+  fuente    String?
+  fuenteUrl String?
+  fecha     DateTime  @db.Date
+  hasta     DateTime? @db.Date
+  publicada Boolean   @default(true)
+  creadaEn  DateTime  @default(now())
+
+  @@index([fecha])
+}

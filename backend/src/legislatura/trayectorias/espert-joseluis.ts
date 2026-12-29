@@ -1,0 +1,103 @@
+import { TrayectoriaEntradaSeed } from "./tipos";
+
+const DNI = 14623375;
+const NOMBRE = "ESPERT, JOSE LUIS";
+
+export const TRAYECTORIA_ESPERT: TrayectoriaEntradaSeed[] = [
+  {
+    dni: DNI,
+    nombreCompleto: NOMBRE,
+    orden: 1,
+    periodoTexto: "fin 2019",
+    fechaInicio: null,
+    fechaFin: null,
+    cargo: "Candidato a Presidente, elección general",
+    partido: "Unite por la Libertad y la Dignidad",
+    comoLlego: "6° puesto, sin acceso al balotaje — primera incursión electoral de su espacio.",
+    nivelFuente: "A",
+    fuenteDescripcion:
+      "Cámara Nacional Electoral (electoral.gob.ar), Candidaturas 2019 — ya cargada en nuestra base (Candidatura)",
+    fuenteUrl: "https://www.electoral.gob.ar/nuevo/paginas/datos/Candidaturas.zip",
+    nota: null,
+  },
+  {
+    dni: DNI,
+    nombreCompleto: NOMBRE,
+    orden: 2,
+    periodoTexto: "2021",
+    fechaInicio: null,
+    fechaFin: null,
+    cargo: "Candidato a Diputado Nacional por la Provincia de Buenos Aires",
+    partido: "Avanza Libertad",
+    comoLlego: "Encabeza la lista de titulares; electo.",
+    nivelFuente: "A",
+    fuenteDescripcion:
+      "Cámara Nacional Electoral (electoral.gob.ar), Candidaturas 2021 — ya cargada en nuestra base (Candidatura)",
+    fuenteUrl: "https://www.electoral.gob.ar/nuevo/paginas/datos/Candidaturas.zip",
+    nota: null,
+  },
+  {
+    dni: DNI,
+    nombreCompleto: NOMBRE,
+    orden: 3,
+    periodoTexto: "10 dic 2021 –",
+    fechaInicio: "2021-12-10",
+    fechaFin: null,
+    cargo: "Diputado Nacional por la Provincia de Buenos Aires",
+    partido: "Avanza Libertad",
+    comoLlego: "Asume tras ser electo.",
+    nivelFuente: "B",
+    fuenteDescripcion: "Búsqueda agregada de prensa",
+    fuenteUrl: "https://www.diputados.gob.ar/diputados/jespert/",
+    nota: "Sin votos en nuestra base (ver comentario del módulo): este mandato cae en el agujero de fuentes 2020-2023, no hay Legislador vinculado.",
+  },
+  {
+    dni: DNI,
+    nombreCompleto: NOMBRE,
+    orden: 4,
+    periodoTexto: "2024",
+    fechaInicio: "2024-01-01",
+    fechaFin: null,
+    cargo: "Se suma formalmente a La Libertad Avanza; preside la Comisión de Presupuesto y Hacienda",
+    partido: "La Libertad Avanza",
+    comoLlego: "Designado por sus pares para la presidencia de la comisión.",
+    nivelFuente: "B",
+    fuenteDescripcion: "Búsqueda agregada de prensa",
+    fuenteUrl: "https://www.diputados.gob.ar/diputados/jespert/",
+    nota: 'Fecha exacta de 2024 sin precisar en las fuentes consultadas — se usa el 1 de enero como marcador de "durante 2024", no como fecha real confirmada.',
+  },
+  {
+    dni: DNI,
+    nombreCompleto: NOMBRE,
+    orden: 5,
+    periodoTexto: "23 may 2025",
+    fechaInicio: "2025-05-23",
+    fechaFin: null,
+    cargo: "Confirmado como primer candidato a Diputado Nacional de LLA por Buenos Aires",
+    partido: "La Libertad Avanza",
+    comoLlego: "Confirmado por el espacio para encabezar la lista.",
+    nivelFuente: "B",
+    fuenteDescripcion: "Filo News",
+    fuenteUrl:
+      "https://www.filo.news/noticia/2025/05/23/jose-luis-espert-confirmo-que-sera-candidato-a-diputado-nacional-por-la-provincia-de-buenos-aires",
+    nota: null,
+  },
+  {
+    dni: DNI,
+    nombreCompleto: NOMBRE,
+    orden: 6,
+    periodoTexto: "5 oct 2025",
+    fechaInicio: "2025-10-05",
+    fechaFin: null,
+    cargo: "Renuncia a su candidatura a Diputado Nacional",
+    partido: "La Libertad Avanza",
+    comoLlego:
+      'Renuncia en medio de un escándalo por un pago de USD 200.000 (feb 2020) vinculado a Federico "Fred" Machado, empresario detenido en EE.UU. por narcotráfico, fraude y lavado de dinero. La Justicia Electoral rechaza el pedido de LLA de reemplazarlo por Diego Santilli (tercero en la lista) como cabeza de lista.',
+    nivelFuente: "B",
+    fuenteDescripcion:
+      'Chequeado, "José Luis Espert renunció a su candidatura a diputado nacional: 5 claves para entender el tema"',
+    fuenteUrl:
+      "https://chequeado.com/el-explicador/jose-luis-espert-renuncio-a-su-candidatura-a-diputado-nacional-5-claves-para-entender-el-tema/",
+    nota: "Se documenta el hecho (la acusación y la renuncia) tal como lo reporta la prensa, sin tomar postura sobre su veracidad — el proceso judicial, al momento de esta investigación, seguía abierto.",
+  },
+];

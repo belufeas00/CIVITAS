@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "199994841921",
+    "project_id": "civitas-dev-887d2",
+    "storage_bucket": "civitas-dev-887d2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:199994841921:android:83d003602a2a15d70e9fc0",
+        "android_client_info": {
+          "package_name": "com.civitas.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC42iIgyJ2sti4Cs-Ce5JzFKZmKr5Cd_iU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,12 @@
+**/node_modules
+**/dist
+**/.expo
+**/.vite
+**/coverage
+**/.env
+**/.env.*
+!**/.env.example
+mobile
+.git
+docs
+*.md

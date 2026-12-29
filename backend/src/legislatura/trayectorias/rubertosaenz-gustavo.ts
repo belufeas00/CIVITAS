@@ -1,0 +1,103 @@
+import { TrayectoriaEntradaSeed } from "./tipos";
+
+const DNI = 20609646;
+const NOMBRE = "RUBERTO SÁENZ, GUSTAVO ADOLFO";
+
+export const TRAYECTORIA_RUBERTOSAENZ: TrayectoriaEntradaSeed[] = [
+  {
+    dni: DNI,
+    nombreCompleto: NOMBRE,
+    orden: 1,
+    periodoTexto: "años 90/2000",
+    fechaInicio: null,
+    fechaFin: null,
+    cargo: "Presidente de la Juventud Peronista de Salta; concejal de la ciudad de Salta (varias veces)",
+    partido: "Partido Justicialista",
+    comoLlego: "Comienza su recorrido en las estructuras del justicialismo salteño.",
+    nivelFuente: "B",
+    fuenteDescripcion: "Búsqueda agregada de biografías/prensa",
+    fuenteUrl:
+      "https://www.lanacion.com.ar/politica/quien-es-gustavo-saenz-el-equilibrista-amante-de-universos-paralelos-que-manda-en-salta-nid14052023/",
+    nota: "Fechas exactas de sus mandatos como concejal sin precisar en las fuentes consultadas.",
+  },
+  {
+    dni: DNI,
+    nombreCompleto: NOMBRE,
+    orden: 2,
+    periodoTexto: "2009–2013",
+    fechaInicio: null,
+    fechaFin: null,
+    cargo: "Senador Provincial de Salta (Departamento Capital)",
+    partido: "Partido Justicialista",
+    comoLlego: "Electo; en 2013 intenta renovar la banca sin éxito.",
+    nivelFuente: "B",
+    fuenteDescripcion: "Búsqueda agregada de biografías/prensa",
+    fuenteUrl:
+      "https://www.lanacion.com.ar/politica/quien-es-gustavo-saenz-el-equilibrista-amante-de-universos-paralelos-que-manda-en-salta-nid14052023/",
+    nota: null,
+  },
+  {
+    dni: DNI,
+    nombreCompleto: NOMBRE,
+    orden: 3,
+    periodoTexto: "2015",
+    fechaInicio: null,
+    fechaFin: null,
+    cargo: "Candidato a Vicepresidente, balotaje",
+    partido: "Unidos por una Nueva Alternativa (fórmula con Sergio Massa)",
+    comoLlego: "Fuera del podio, sin acceso al balotaje.",
+    nivelFuente: "A",
+    fuenteDescripcion:
+      "Cámara Nacional Electoral (electoral.gob.ar), Candidaturas 2015 — ya cargada en nuestra base (Candidatura)",
+    fuenteUrl: "https://www.electoral.gob.ar/nuevo/paginas/datos/Candidaturas.zip",
+    nota: null,
+  },
+  {
+    dni: DNI,
+    nombreCompleto: NOMBRE,
+    orden: 4,
+    periodoTexto: "may 2015 – 10 dic 2019",
+    fechaInicio: "2015-05-01",
+    fechaFin: "2019-12-10",
+    cargo: "Intendente de la ciudad de Salta",
+    partido: "Partido Justicialista",
+    comoLlego: "Electo, venciendo a Miguel Isa.",
+    nivelFuente: "B",
+    fuenteDescripcion: "Búsqueda agregada de biografías/prensa",
+    fuenteUrl:
+      "https://www.lanacion.com.ar/politica/quien-es-gustavo-saenz-el-equilibrista-amante-de-universos-paralelos-que-manda-en-salta-nid14052023/",
+    nota: null,
+  },
+  {
+    dni: DNI,
+    nombreCompleto: NOMBRE,
+    orden: 5,
+    periodoTexto: "10 dic 2019 –",
+    fechaInicio: "2019-12-10",
+    fechaFin: null,
+    cargo: "Gobernador de la Provincia de Salta",
+    partido: "Frente Sáenz Gobernador (14 partidos, incluido el PRO)",
+    comoLlego: "Electo, formando un frente propio por fuera del justicialismo tradicional.",
+    nivelFuente: "B",
+    fuenteDescripcion: "Búsqueda agregada de biografías/prensa",
+    fuenteUrl:
+      "https://www.lanacion.com.ar/politica/quien-es-gustavo-saenz-el-equilibrista-amante-de-universos-paralelos-que-manda-en-salta-nid14052023/",
+    nota: null,
+  },
+  {
+    dni: DNI,
+    nombreCompleto: NOMBRE,
+    orden: 6,
+    periodoTexto: "2023",
+    fechaInicio: null,
+    fechaFin: null,
+    cargo: "Reelecto Gobernador de la Provincia de Salta",
+    partido: "Frente Sáenz Gobernador",
+    comoLlego: "Reelecto, consolidando su espacio propio en la provincia.",
+    nivelFuente: "B",
+    fuenteDescripcion: 'Perfil, "Gustavo Sáenz fue reelecto"',
+    fuenteUrl:
+      "https://www.perfil.com/noticias/politica/gustavo-saenz-fue-reelecto-consolida-hegemonia-peronista-salta.phtml",
+    nota: null,
+  },
+];
